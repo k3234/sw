@@ -1,0 +1,83 @@
+// 初始化图表（优化后版本，适配新域名配置）
+function initCharts() {
+  // 确保DOM完全加载且配置文件可用（新域名配置已在config.js中生效）
+  if (!window.config) {
+    console.error("配置文件加载失败，无法初始化图表");
+    return;
+  }
+  
+  // 等待Chart.js加载完成
+  if (typeof Chart === 'undefined') {
+    setTimeout(initCharts, 100);
+    return;
+  }
+  
+  // 成长趋势图表（强制设置容器尺寸）
+  const progressCanvas = document.getElementById('progressChart');
+  if (progressCanvas) {
+    progressCanvas.width = progressCanvas.parentElement.clientWidth;
+    progressCanvas.height = 400; // 固定高度
+    renderProgressChart();
+  } else {
+    console.warn("成长趋势图表容器未找到");
+  }
+  
+  // 成绩分析图表
+  const gradesCanvas = document.getElementById('gradesChart');
+  if (gradesCanvas) {
+    gradesCanvas.width = gradesCanvas.parentElement.clientWidth;
+    gradesCanvas.height = 400;
+    renderGradesChart('term');
+  } else {
+    console.warn("成绩分析图表容器未找到");
+  }
+  
+  // 得分比趋势图表
+  const scoreRatioCanvas = document.getElementById('scoreRatioChart');
+  if (scoreRatioCanvas) {
+    scoreRatioCanvas.width = scoreRatioCanvas.parentElement.clientWidth;
+    scoreRatioCanvas.height = 400;
+    renderScoreRatioChart('term');
+  } else {
+    console.warn("得分比趋势图表容器未找到");
+  }
+}
+
+// 颜色工具函数（保持不变）
+function getColorByIndex(index, alpha = 1) {
+  const colors = [
+    `rgba(59, 130, 246, ${alpha})`,
+    `rgba(16, 185, 129, ${alpha})`,
+    `rgba(245, 158, 11, ${alpha})`,
+    `rgba(239, 68, 68, ${alpha})`,
+    `rgba(139, 92, 246, ${alpha})`,
+    `rgba(14, 165, 233, ${alpha})`,
+    `rgba(249, 115, 22, ${alpha})`,
+    `rgba(236, 72, 153, ${alpha})`,
+    `rgba(168, 85, 247, ${alpha})`,
+    `rgba(20, 184, 166, ${alpha})`
+  ];
+  return colors[index % colors.length];
+}
+
+// 其他图表渲染函数（保持原有逻辑）
+function renderProgressChart() { /* ... */ }
+function renderGradesChart(type) { /* ... */ }
+function renderScoreRatioChart(type) { /* ... */ }
+
+// DOM加载完成后初始化（无修改，确保新域名下功能正常）
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    initGrades();
+    initTomatoTimer();
+    initCalendar();
+    initEventListeners();
+    generateMockStudyData();
+    
+    // 确保图表初始化（延迟500ms确保资源加载完成）
+    setTimeout(initCharts, 500);
+  } catch (error) {
+    console.error("系统初始化错误:", error);
+    alert("系统加载失败，请刷新页面重试。如果问题持续，请联系管理员。");
+  }
+});

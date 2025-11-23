@@ -1,0 +1,45 @@
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- 域名核心元数据（更新为 www.mwed.com） -->
+  <title>成长轨迹 - 高中生成就激励系统 | www.mwed.com</title>
+  <link rel="canonical" href="https://www.mwed.com"> <!-- 规范URL更新 -->
+  <meta name="description" content="追踪学习、运动和生活成就，记录你的成长轨迹 - www.mwed.com">
+  <meta name="keywords" content="高中生成就激励,学习管理,番茄钟,成绩分析,www.mwed.com">
+  
+  <!-- 网站图标（路径保持不变，需确保文件存在） -->
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="icon" href="/icon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/icon-16x16.png" sizes="16x16" type="image/png">
+  
+  <!-- 引入配置文件（优先加载，确保域名配置生效） -->
+  <script src="js/config.js"></script>
+  
+  <!-- 原有外部资源（无修改） -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  
+  <!-- Tailwind配置（保持原逻辑，使用config中的主题颜色） -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: config.theme, // 直接使用配置文件中的颜色
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <!-- 原有自定义样式（无修改） -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      /* 保持原有样式不变 */
+    }
+  </style>
+</head>

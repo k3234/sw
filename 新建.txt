@@ -1,0 +1,90 @@
+// 网站配置文件（已更新为 www.mwed.com）
+const config = {
+  // 网站基本信息（绑定 www.mwed.com 专属配置）
+  site: {
+    title: "成长轨迹 - 高中生成就激励系统",
+    subtitle: "解锁你的潜力，成就更好的自己",
+    description: "追踪学习、运动和生活成就，记录你的成长轨迹，每一步都值得被庆祝",
+    domain: "www.mwed.com", // 核心域名修改
+    year: "2025",
+    avatar: "学",
+    canonicalUrl: "https://www.mwed.com", // 规范URL更新
+    favicon: "/favicon.ico" // 网站图标路径保持不变
+  },
+  
+  // 导航菜单（适配新域名跳转）
+  navigation: [
+    { id: "dashboard", name: "仪表盘", url: "https://www.mwed.com#dashboard" },
+    { id: "achievements", name: "成就", url: "https://www.mwed.com#achievements" },
+    { id: "grades", name: "成绩管理", url: "https://www.mwed.com#grades" },
+    { id: "tomato", name: "番茄钟", url: "https://www.mwed.com#tomato" },
+    { id: "calendar", name: "学习日历", url: "https://www.mwed.com#calendar" },
+    { id: "goals", name: "目标", url: "https://www.mwed.com#goals" }
+  ],
+  
+  // 颜色主题（保持原设计风格，无修改）
+  theme: {
+    primary: "#3b82f6",
+    secondary: "#10b981",
+    accent: "#f59e0b",
+    dark: "#1e293b",
+    light: "#f8fafc",
+    studyColors: [
+      "#f0f9f0", "#d1fae5", "#99f6e4", 
+      "#5eead4", "#2dd4bf", "#14b8a6"
+    ]
+  },
+  
+  // 功能模块配置（无修改）
+  tomatoTimer: {
+    workDuration: 25,
+    shortBreakDuration: 5,
+    longBreakDuration: 15
+  },
+  
+  shop: {
+    items: [
+      {
+        name: "耳机",
+        description: "用于学习时听音乐或英语听力",
+        icon: "fa-headphones",
+        color: "purple",
+        points: 5000
+      },
+      {
+        name: "学习资料包",
+        description: "包含各科复习资料和练习题",
+        icon: "fa-book",
+        color: "yellow",
+        points: 2500
+      },
+      {
+        name: "运动T恤",
+        description: "适合运动时穿着，吸汗透气",
+        icon: "fa-tshirt",
+        color: "green",
+        points: 3000
+      }
+    ]
+  },
+  
+  achievements: {
+    categories: ["学习类", "运动类", "生活类", "社交类"]
+  },
+  
+  // 社交链接（适配新域名）
+  social: {
+    links: [
+      { platform: "微信", icon: "fa-weixin", url: "https://www.mwed.com/wechat" },
+      { platform: "微博", icon: "fa-weibo", url: "https://www.mwed.com/weibo" },
+      { platform: "QQ", icon: "fa-qq", url: "https://www.mwed.com/qq" }
+    ]
+  },
+  
+  // 部署相关配置（保持原逻辑，仅域名关联）
+  deployment: {
+    analyticsId: "UA-XXXXXX-X", // 可替换为实际Google Analytics ID
+    enablePWA: true, // 支持渐进式Web应用
+    cacheAssets: true // 启用资源缓存
+  }
+};

@@ -1,0 +1,32 @@
+server {
+  listen 80;
+  server_name www.mwed.com mwed.com; # 同时匹配裸域名和www域名
+  return 301 https://www.mwed.com$request_uri; # HTTP重定向到HTTPS（www版本）
+}
+
+server {
+  listen 443 ssl;
+  server_name www.mwed.com;
+
+  # SSL证书配置（替换为你的证书路径）
+  ssl_certificate /path/to/ssl/mwed/cert.pem;
+  ssl_certificate_key /path/to/ssl/mwed/key.pem;
+
+  # 网站根目录（指向你的网站文件所在路径）
+  root /path/to/your/website/files;
+  index index.html;
+
+  # SPA路由支持（确保锚点链接正常工作）
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+
+  # 静态资源缓存配置（提升访问速度）
+  location ~* \.(js|css|png|jpg|ico|svg)$ {
+    expires 30d;
+    add_header Cache-Control "public, max-age=2592000";
+  }
+
+  # 跨域配置（如需调用API，可添加）
+  add_header Access-Control-Allow-Origin "https://www.mwed.com";
+}
